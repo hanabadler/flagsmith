@@ -3,18 +3,18 @@
 .btn,
 button.btn {
   white-space: nowrap;
-  color: var(--color-text-on-fill);
-  background-color: var(--color-brand-default);
+  color: white;
+  // Project button, to remove with project select bar
   &:hover,
   &:focus {
-    background-color: var(--color-brand-hover);
+    background-color: $btn-hover-bg;
   }
   &:focus-visible {
     box-shadow: none;
   }
 
   &.btn:active {
-    background-color: var(--color-brand-active);
+    background-color: $btn-active-bg;
   }
 
   &-link {
@@ -431,6 +431,13 @@ $add-btn-size: 34px;
 
 .dark {
   .btn {
+    &:hover,
+    &:focus {
+      background-color: $btn-hover-bg-dark;
+    }
+    &:active {
+      background-color: $primary;
+    }
     &.btn-icon {
       color: $body-color-dark;
       path {

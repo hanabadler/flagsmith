@@ -1,0 +1,44 @@
+{/* Introduction.mdx */}
+import { Meta } from '@storybook/blocks'
+
+<Meta title="Introduction" />
+
+# Flagsmith Design System
+
+This Storybook documents the emerging design system for the Flagsmith frontend.
+
+## What's here
+
+| Page | Description |
+|------|-------------|
+| **Colour Palette** | Primitive tonal scales (Slate, Purple, Red, Green, Gold, Blue, Orange) — the raw values everything else is built from. |
+| **Semantic Tokens** | Role-based CSS custom properties (Brand, Surface, Text, Border, Feedback) that automatically adapt to light and dark mode. |
+
+## How dark mode works
+
+Toggle the **Theme** control in the Storybook toolbar (moon/sun icon) to switch between light and dark mode.
+
+Under the hood, the `.dark` class on `<body>` triggers CSS custom property overrides defined in `web/styles/_tokens.scss`. Components that consume `var(--color-*)` tokens get dark mode for free — no duplicate SCSS selectors needed.
+
+## Architecture
+
+```
+_primitives.scss      Raw tonal scales ($slate-50, $purple-600, etc.)
+      ↓
+_tokens.scss          Semantic CSS custom properties (--color-brand-default, etc.)
+      ↓
+_variables.scss       Legacy SCSS variables (being migrated)
+      ↓
+styles.scss           Global import entry point
+```
+
+## Source files
+
+- `web/styles/_primitives.scss` — primitive palette
+- `web/styles/_tokens.scss` — semantic tokens (`:root` + `.dark`)
+- `web/styles/_variables.scss` — existing SCSS variables
+
+## Links
+
+- [GitHub Issue #6606](https://github.com/Flagsmith/flagsmith/issues/6606) — Design System Audit
+- [Colour Token Proposal](../COLOUR_TOKEN_PLAN.md)

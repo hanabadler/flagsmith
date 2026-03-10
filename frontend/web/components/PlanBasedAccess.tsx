@@ -130,7 +130,7 @@ const PlanBasedBanner: FC<PlanBasedBannerType> = ({ children, ...props }) => {
             View Docs
           </a>
         ))}
-      {Utils.isSaas() ? (
+      {Utils.isSaas() && (
         <a
           onClick={trackFeature}
           target='_blank'
@@ -141,16 +141,6 @@ const PlanBasedBanner: FC<PlanBasedBannerType> = ({ children, ...props }) => {
             Start Free Trial
           </Button>
         </a>
-      ) : (
-        <Button
-          onClick={trackFeature}
-          theme='tertiary'
-          size='xSmall'
-          href={planUrl}
-          target='_blank'
-        >
-          Contact Us
-        </Button>
       )}
     </div>
   )

@@ -51,10 +51,8 @@ const CreateProject = class extends Component {
       <OrganisationProvider onSave={this.close}>
         {({ createProject, error, isSaving, projects }) => {
           const hasProject = !!projects && !!projects.length
-          const canCreate =
-            !hasProject ||
-            !!Utils.getPlansPermission('CREATE_ADDITIONAL_PROJECT')
-          const disableCreate = !canCreate
+          const canCreate = true
+          const disableCreate = false
           const inner = (
             <div className='p-4'>
               <form
@@ -72,7 +70,6 @@ const CreateProject = class extends Component {
                 <InputGroup
                   ref={(e) => (this.input = e)}
                   data-test='projectName'
-                  disabled={disableCreate}
                   className='mb-0'
                   inputProps={{
                     className: 'full-width',
@@ -101,18 +98,6 @@ const CreateProject = class extends Component {
               </form>
             </div>
           )
-          if (hasProject) {
-            return (
-              <>
-                <PlanBasedAccess
-                  className='p-4'
-                  feature={'CREATE_ADDITIONAL_PROJECT'}
-                  theme={'page'}
-                />
-                {inner}
-              </>
-            )
-          }
           return inner
         }}
       </OrganisationProvider>

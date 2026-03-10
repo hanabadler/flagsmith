@@ -90,17 +90,6 @@ const CreateOrganisationPage: React.FC = () => {
     )
   }
 
-  if (Utils.getFlagsmithHasFeature('disable_create_org')) {
-    return (
-      <div id='create-org-page' className='container app-container'>
-        This Flagsmith instance is configured to prevent additional
-        organisations from being created. Please contact an administrator. If
-        you think you are seeing this page by mistake, please check you are
-        invited to the correct organisation.
-      </div>
-    )
-  }
-
   return (
     <div id='create-org-page' className='container app-container'>
       <PageTitle title='Create your organisation'>

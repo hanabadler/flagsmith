@@ -109,9 +109,8 @@ const Utils = Object.assign({}, require('./base/_utils'), {
 
   canCreateOrganisation() {
     return (
-      !Utils.getFlagsmithHasFeature('disable_create_org') &&
-      (!Project.superUserCreateOnly ||
-        (Project.superUserCreateOnly && AccountStore.isSuper()))
+      !Project.superUserCreateOnly ||
+      (Project.superUserCreateOnly && AccountStore.isSuper())
     )
   },
 

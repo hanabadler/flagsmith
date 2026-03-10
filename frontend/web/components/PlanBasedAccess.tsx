@@ -47,7 +47,7 @@ export const featureDescriptions: Record<PaidFeature, any> = {
     title: 'Invite additional members',
   },
   'CREATE_ADDITIONAL_PROJECT': {
-    description: 'Free organisations are limited to one Flagsmith project',
+    description: 'Free organisations can create multiple Flagsmith projects',
     title: 'Create additional projects',
   },
   'FLAG_OWNERS': {
